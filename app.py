@@ -83,7 +83,7 @@ def register():
                 "INSERT INTO users(username, email, hash) VALUES (?,?, ?)", username, email, hashpas)
             flash("You have successfully registered!", "success")
             return redirect("/login")
-        except RuntimeError:
+        except ValueError:
             flash("Username or email already exists!", "error")
             return render_template("register.html")
 

@@ -99,10 +99,11 @@ def get_top_jar(user_id):
     rows = db.execute("""
     SELECT jars.jar_name AS jar_name, SUM(movements.amount) AS total
     FROM jars
-    JOIN movements 
-    ON jars.id = movements.jar_id
-    WHERE movements.user_id = ? AND movements.type = 'jar' AND strftime('%Y-%m', movements.date) = ?
-    GROUP BY jars.id, jars.jar_name
+    JOIN movements ON jars.id = movements.jar_id
+    WHERE movements.user_id = ? 
+        AND movements.type = 'jar' 
+        AND strftime('%Y-%m', movements.date) = ?
+    GROUP BY jars.id
     HAVING SUM(movements.amount) > 0
     ORDER BY total DESC
     LIMIT 1 
