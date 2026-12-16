@@ -67,6 +67,15 @@ def register():
             flash("Passwords don't match!", "error")
             return render_template("register.html")
 
+        #check if already registered
+        if db.execute("SELECT 1 FROM users WHERE username = ?", username):
+            flash("That username is already taken", "error")
+            return render_template("register.html")
+
+        if db.execute("SELECT 1 FROM users WHERE email = ?", email):
+            flash("That email is already registered", "error")
+            return render_template("register.html")
+
         #generate password and account
         try:
             hashpas = generate_password_hash(password)
@@ -387,9 +396,9 @@ def add():
         INTO jars (user_id, jar_name) 
         VALUES (?,?)
         """, user_id, name)
-    except RuntimeError:
+    except ValueError:
         flash("That jar already exists! Use another name", "error")
-        return redirect("/")
+        return redirect("/jars")
     flash("Jar successfully added!", "success")
     return redirect("/jars")
 
@@ -836,10 +845,11 @@ def delete_acc():
             flash("Wrong password!", "error")
             return redirect("/settings")
 
-        #delete jars
+
+        #delete budget
         db.execute("""
         DELETE 
-        FROM jars
+        FROM budget
         WHERE user_id = ?
         """, id)
 
@@ -850,10 +860,10 @@ def delete_acc():
         WHERE user_id = ?
         """, id)
 
-        #delete budget
+        #delete jars
         db.execute("""
         DELETE 
-        FROM budget
+        FROM jars
         WHERE user_id = ?
         """, id)
 

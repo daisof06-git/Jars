@@ -102,6 +102,8 @@ def get_top_jar(user_id):
     JOIN movements 
     ON jars.id = movements.jar_id
     WHERE movements.user_id = ? AND movements.type = 'jar' AND strftime('%Y-%m', movements.date) = ?
+    GROUP BY jars.id, jars.jar_name
+    HAVING SUM(movements.amount) > 0
     ORDER BY total DESC
     LIMIT 1 
     """, user_id, year_month)
