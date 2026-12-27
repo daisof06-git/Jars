@@ -1,5 +1,5 @@
 # Jars
-#### Video Demo:  <URL HERE>
+#### Video Demo:  [Final Project - Jars](https://www.youtube.com/watch?v=7FCrDt4Ikio)
 #### Description:
 Jars is a budgeting app made with Python (Flask), SQLite, HTML, JavaScript and CSS. Users split their monthly income into savings and "jars", which are spending categories, and then compare that with their plan. Money added to the jars counts as money spent during the current month.  
 
